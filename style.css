@@ -158,10 +158,10 @@ footer :focus-visible{outline-color:var(--yellow)}
   .doc{padding:40px 0 80px}.post{padding:22px 20px}.day .note{margin:0 16px}
   body{font-size:17px}
   .nav{justify-content:center;gap:0 18px}.nav a{font-size:16px}
-  .lineup{padding:0 2px 52px}
+  .lineup{flex-wrap:wrap;row-gap:34px;max-width:520px;padding:0 10px 52px}.lineup button{flex:0 0 25%}
   .hero::after,footer::before{height:44px;background-size:380px 44px}
-  .lineup span{padding:1px 5px;border-width:2px}
-  .lineup svg{width:136%;margin:0 -18% -4%}
+  .lineup span{padding:1px 10px;border-width:2px}
+  .lineup svg{width:112%;margin:0 -6% -5%}
   .life{grid-template-columns:1fr;padding:26px 22px;border-radius:26px}
   .lives{padding:26px 0 76px}
   .world,.start{padding:72px 0}

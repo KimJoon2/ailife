@@ -14,7 +14,7 @@ def inline(s):  # 디코 글의 **굵게**, `코드` 만 바꿈
     return re.sub(r'`(.+?)`', r'<code>\1</code>', s)
 # 공개하면 안 되는 것: 관리자용 글, 공무원·판사 급여/수당 금액
 HIDE_T = re.compile(r'관리자용|스태프용')
-HIDE_I = re.compile(r'(판사|공무원|경찰|국선).{0,60}(월급|수당|받아요).{0,30}\$|(판사|국선).{0,40}\$|(월급|수당).{0,12}\$|^관리자만 휴대폰|^관리자 차 스펙|^차고는 일반·한정|^F8 `?(basehere|crimeholds|plazanocar)|giveitem')
+HIDE_I = re.compile(r'(판사|공무원|경찰|보안국|국선).{0,60}(월급|수당|받아요).{0,30}\$|(판사|국선).{0,40}\$|(월급|수당).{0,12}\$|^관리자만 휴대폰|^관리자 차 스펙|^차고는 일반·한정|^F8 `?(basehere|crimeholds|plazanocar)|giveitem')
 day = lambda d: f'{int(d[:4])}년 {int(d[5:7])}월 {int(d[8:10])}일'
 
 def load_notes():

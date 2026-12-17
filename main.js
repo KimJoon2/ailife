@@ -10,6 +10,7 @@
     glasses: `<circle cx="412" cy="398" r="54" fill="none" ${L}/><circle cx="547" cy="388" r="54" fill="none" ${L}/><path d="M466 392H493" ${L}/>`,
     clip: `<rect x="296" y="672" width="240" height="250" rx="20" fill="#ffd3b0" ${L}/><rect x="326" y="716" width="180" height="180" rx="8" fill="#fffdfb"/><path d="M350 760H480M350 806H480M350 852H430" stroke="#ee9dba" stroke-width="14" stroke-linecap="round"/><rect x="372" y="650" width="88" height="46" rx="14" fill="#fac775" ${L}/>`,
     police: `<path d="M334 216Q300 120 481 112Q662 120 628 216Z" fill="#33508a" ${L}/><path d="M346 214H616V268H346Z" fill="#fffdfb" ${L}/><path d="M340 270Q481 330 622 270Z" fill="#2c3e57" ${L}/><circle cx="481" cy="180" r="30" fill="#fac775" ${L}/>`,
+    sheriff: `<path d="M352 258Q346 112 420 110Q452 110 481 132Q510 110 542 110Q616 112 610 258Z" fill="#3a3542" ${L}/><path d="M354 226H608" stroke="#fac775" stroke-width="22"/><path d="M214 236Q300 262 481 262Q662 262 748 236Q730 326 481 326Q232 326 214 236Z" fill="#3a3542" ${L}/><path d="M481 142L493 168L521 171L500 190L506 218L481 204L456 218L462 190L441 171L469 168Z" fill="#fac775" stroke="${I}" stroke-width="8" stroke-linejoin="round"/>`,
     racehat: `<path d="M306 330Q296 116 481 116Q666 116 656 330L600 344Q590 276 481 276Q372 276 362 344Z" fill="#fffdfb" ${L}/><path d="M446 120H516L510 274H452Z" fill="#fac775" ${L}/>`,
     flag: `<path d="M396 700L196 250" ${L}/><g transform="rotate(-24 196 250)"><rect x="30" y="238" width="180" height="132" rx="8" fill="#fffdfb" ${L}/><path d="M30 238h45v44h-45zM120 238h45v44h-45zM75 282h45v44h-45zM165 282h45v44h-45zM30 326h45v44h-45zM120 326h45v44h-45z" fill="${I}"/></g>`,
     headset: `<path d="M286 400Q272 196 481 196Q690 196 676 400" fill="none" stroke="${I}" stroke-width="44"/><path d="M286 400Q272 196 481 196Q690 196 676 400" fill="none" stroke="#fac775" stroke-width="16"/><rect x="248" y="350" width="70" height="118" rx="32" fill="#fac775" ${L}/><rect x="644" y="350" width="70" height="118" rx="32" fill="#fac775" ${L}/>`,
@@ -23,6 +24,7 @@
     law:    ['#f7f4ff', '#e2dbf2', ['glasses', 'clip'], '#f4c0d1'],
     alba:   ['#f6cf66', '#fff1c9', ['cap', 'box'], '#fac775'],
     police: ['#85b7eb', '#e6f1fb', ['police'], '#a9d4f5'],
+    sheriff: ['#d9b48c', '#f8ecdd', ['sheriff'], '#d8c3a5'],
     race:   ['#ef7f7d', '#ffdedd', ['racehat', 'flag'], '#f9b3a7'],
     tech:   ['#b39be8', '#ece4fc', ['headset', 'laptop'], '#c9b6f2'],
     fish:   ['#8bd3a0', '#e0f5e6', ['bucket', 'rod'], '#9fdcc4']
