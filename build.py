@@ -43,13 +43,19 @@ def load_notes():
         for x in hid: print('  숨김:', n['date'], x[:90])
     return out
 
+LIVE = json.loads((H / 'data/live_events.json').read_text(encoding='utf-8'))  # 지금 진행 중인 시즌 {제목: 기간 글}. 시즌이 끝나면 그 줄을 지움
 def load_events():
     src = (LIFE / 'config_squarewall.lua').read_text(encoding='utf-8-sig')
     i = re.search(r'^\s*events\s*=\s*\{', src, re.M).end()
     depth, j = 1, i
     while depth: depth += {'{': 1, '}': -1}.get(src[j], 0); j += 1
     out = []
-    for m in re.finditer(r"\{\s*(?:on\s*=\s*(\w+),\s*)?state\s*=\s*'(\w+)'(.*?)lines\s*=\s*\{(.*?)\}(.*?)\}", src[i:j], re.S):
+    body = src[i:j]
+    # events 의 live = {...}: 진행 중(LIVE 에 제목이 있음)이면 그 글로 바꾸고, 아니면 빼고 읽음
+    for m in list(re.finditer(r"\{[^{}]*?lines\s*=\s*\{[^{}]*\},?[^{}]*?live\s*=\s*(\{[^{}]*\{[^{}]*\}[^{}]*\})\s*\}", body)):
+        t = re.search(r"title\s*=\s*'([^']*)'", m[1])[1]
+        if t in LIVE: body = body.replace(m[0], m[1].replace("lines", f"when = '{LIVE[t]}', lines", 1))
+    for m in re.finditer(r"\{\s*(?:on\s*=\s*(\w+),\s*)?state\s*=\s*'(\w+)'(.*?)lines\s*=\s*\{(.*?)\}(.*?)\}", body, re.S):
         if m[1] == 'false' or re.search(r'\bon\s*=\s*false', m[3] + m[5]): continue
         g = lambda k: (re.search(k + r"\s*=\s*'([^']*)'", m[3] + m[5]) or [0, ''])[1]
         out.append({'state': m[2], 'title': g('title'), 'when': g('when'), 'where': g('where'), 'color': g('color'), 'lines': re.findall(r"'([^']*)'", m[4])})
@@ -113,13 +119,13 @@ def invite_page(key, dc):  # 첫 화면 = ai_discord/branding/invite/hero.html (
     rep = {
         'when': f"초대 {d(c['start'])} ~ {d(c['joinEnd'])} · 플레이 시간은 {d(c['playEnd'])}까지" if on else '곧 시작해요. 날짜는 공지로 알려드려요',
         'title': e(c['title']), 'symbols': art.symbols(), 'rule': '인정된 초대가 많은 순서로 순위를 정해요. ' + ', '.join(rule) + '이에요. 수가 같으면 그 수를 먼저 채운 사람이 앞이에요.',
-        'soon': '' if on else '<p class="soon">받기 버튼은 이벤트가 시작되면 열려요</p>',
+        'soon': '' if on else '<p class="soon">적기 버튼은 이벤트가 시작되면 열려요</p>',
         'steps': ''.join(f'<li>{art.heads(int(s["count"]))}<b>{s["count"]}명</b><div class="got">{got(s)}</div><span class="name">{e(s["name"])}</span></li>' for s in c['steps']),
         'hours': f'{m // 60}시간' if m % 60 == 0 else f'{m}분', 'days': str(c['minAccountDays'])}
     fill = lambda t, **k: art.fill(re.sub(r'\{\{(\w+)\}\}', lambda x: {**rep, **k}[x[1]], t))
     def hero(base, h, nav, more):
         return fill(read('hero.html'), h=h, nav=nav, show=''.join(show(p, base) for p in c['prizes']),
-                    buttons=dc_btn('내 초대 링크 받으러 가기' if on else '디스코드 먼저 들어가기') + f'<a class="btn" href="{more}">자세한 방법 보기</a>')
+                    buttons=dc_btn('디스코드에 적으러 가기' if on else '디스코드 먼저 들어가기') + f'<a class="btn" href="{more}">자세한 방법 보기</a>')
     desc = '디스코드에 친구를 데려오면 지슈스, 치킨, 스타벅스 기프티콘을 드려요.'
     page(key, e(c['title']), desc, fill(read('page.html'), hero=hero('', 'h1', '', '#link')), wide=True, share=f'https://kimjoon2.github.io/ailife/{key}/share.jpg')
     for f in [x['img'] for x in c['prizes'] + c['steps'] if x.get('img')] + ['share.jpg']:
