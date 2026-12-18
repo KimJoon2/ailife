@@ -62,9 +62,10 @@ def load_events():
     assert out, '이벤트 목록을 못 읽음'
     return out
 
+CS_LINK = '<a href="https://discord.gg/bDxGQZgnQz" target="_blank" rel="noopener">고객센터</a>'  # 위쪽 메뉴 고객센터 = 디코 초대 링크
 NAV = [('notice', '공지'), ('event', '이벤트'), ('patch', '패치노트'), ('rules', '서버 규정')]
 def page(key, title, desc, body, script='', wide=False, share='https://kimjoon2.github.io/ailife/assets/share.jpg'):  # wide = 제목·폭 없이 body 만 (이벤트 페이지)
-    nav = ''.join(f'<a href="../{k}/"{" aria-current=page" if k == key else ""}>{t}</a>' for k, t in NAV)
+    nav = ''.join(f'<a href="../{k}/"{" aria-current=page" if k == key else ""}>{t}</a>' for k, t in NAV) + CS_LINK
     head = '<main class="inv">' if wide else f'<main class="doc">\n<h1>{title}</h1>\n<p class="lead">{desc}</p>'
     out = f'''<!doctype html>
 <html lang="ko">
@@ -87,7 +88,7 @@ def page(key, title, desc, body, script='', wide=False, share='https://kimjoon2.
 </main>
 <footer>
   <a class="btn btn-main" href="https://discord.gg/bDxGQZgnQz" target="_blank" rel="noopener">디스코드 들어가기</a>
-  <p class="links"><a href="../">홈페이지</a><a href="mailto:wlgnsp123@gmail.com">문의 wlgnsp123@gmail.com</a></p>
+  <p class="links"><a href="../">홈페이지</a><a href="https://discord.gg/bDxGQZgnQz" target="_blank" rel="noopener">문의하기 (디스코드 고객센터)</a></p>
   <p class="legal">Ai 인생서버 IS NOT APPROVED, SPONSORED, OR ENDORSED BY ROCKSTAR GAMES.<br>Ai 인생서버는 Rockstar Games와 관계없는 개인 서버예요.</p>
 </footer>
 {script}</body>

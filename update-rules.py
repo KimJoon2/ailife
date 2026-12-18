@@ -5,7 +5,7 @@ here = pathlib.Path(__file__).resolve().parent
 s = (here.parent / 'rules-page/publish/index.html').read_text(encoding='utf-8')
 s = re.sub(r'<meta name="claude:search" content="([^"]*)">', r'<meta name="description" content="Ai 인생서버(한국어 FiveM RP 서버)의 전체 규정이에요.">\n<link rel="icon" href="../assets/icon.png">', s)
 s = re.sub(r'<meta name="claude:[^>]*>\n?', '', s)
-BAR = '<body><header class="bar"><a class="home" href="../"><img src="../assets/logo.png" width="1024" height="512" alt="Ai 인생서버 홈페이지"></a><nav aria-label="메뉴"><a href="../notice/">공지</a><a href="../event/">이벤트</a><a href="../patch/">패치노트</a><a href="../rules/" aria-current="page">서버 규정</a></nav></header>'
+BAR = '<body><header class="bar"><a class="home" href="../"><img src="../assets/logo.png" width="1024" height="512" alt="Ai 인생서버 홈페이지"></a><nav aria-label="메뉴"><a href="../notice/">공지</a><a href="../event/">이벤트</a><a href="../patch/">패치노트</a><a href="../rules/" aria-current="page">서버 규정</a><a href="https://discord.gg/bDxGQZgnQz" target="_blank" rel="noopener">고객센터</a></nav></header>'
 s, n = re.subn(r'<body>', lambda m: BAR, s, count=1)
 assert n == 1, '규정 페이지 머리말을 못 찾음'
 # 홈페이지 색·글꼴로 맞추기 + 폰에서 긴 글자 줄바꿈
