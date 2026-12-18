@@ -104,7 +104,7 @@ def invite_page(key, dc):  # 첫 화면 = ai_discord/branding/invite/hero.html (
     spec = importlib.util.spec_from_file_location('invite_art', A / 'art.py')
     art = importlib.util.module_from_spec(spec); spec.loader.exec_module(art)
     d = lambda s: f'{int(s[5:7])}월 {int(s[8:10])}일' + (f' {s[11:16]}' if s[11:16] else '')
-    m, on = int(c['needMinutes']), bool(c.get('enabled') is True and c['start'] and c['joinEnd'] and c['playEnd'])
+    m, on = int(c['needMinutes']), bool(c.get('enabled') is True and c['start'])  # [#1185] 마감 칸이 비면 마감 없음
     dc_btn = lambda t: f'<a class="btn btn-main" href="https://discord.gg/bDxGQZgnQz" target="_blank" rel="noopener">{t}</a>'
     look = {1: 'blue crown joy', 2: 'yellow party joy', 3: 'green party'}
     got = lambda s: f'<img src="{s["img"]}" alt="">' if s.get('img') else f'[[{s["art"]}]]' if s.get('art') else f'<span class="role">{e(c["role"])}</span>'
@@ -117,7 +117,7 @@ def invite_page(key, dc):  # 첫 화면 = ai_discord/branding/invite/hero.html (
     for p in c['prizes']:
         a, n = n + 1, n + p['winners']; rule.append((f'{a}위가' if a == n else f'{a}~{n}위가') + f' {p["rank"]}등')
     rep = {
-        'when': f"초대 {d(c['start'])} ~ {d(c['joinEnd'])} · 플레이 시간은 {d(c['playEnd'])}까지" if on else '곧 시작해요. 날짜는 공지로 알려드려요',
+        'when': (f"초대 {d(c['start'])} ~ {d(c['joinEnd'])} · 플레이 시간은 {d(c['playEnd'])}까지" if c.get('joinEnd') and c.get('playEnd') else f"{d(c['start'])}부터 진행 중이에요. 끝날 때는 공지로 알려드려요") if on else '곧 시작해요. 날짜는 공지로 알려드려요',
         'title': e(c['title']), 'symbols': art.symbols(), 'rule': '인정된 초대가 많은 순서로 순위를 정해요. ' + ', '.join(rule) + '이에요. 수가 같으면 그 수를 먼저 채운 사람이 앞이에요.',
         'soon': '' if on else '<p class="soon">적기 버튼은 이벤트가 시작되면 열려요</p>',
         'steps': ''.join(f'<li>{art.heads(int(s["count"]))}<b>{s["count"]}명</b><div class="got">{got(s)}</div><span class="name">{e(s["name"])}</span></li>' for s in c['steps']),
